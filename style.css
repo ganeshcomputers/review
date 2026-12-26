@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+:root {
+  --primary: #0f766e;
+  --primary-light: #ccfbf1;
+  --dark: #142d35;
+  --text: #243b43;
+  --muted: #718096;
+  --border: #dce9e8;
+  --bg: #f1f7f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+
+.wrap {
+  max-width: 1400px;
+  margin: auto;
+  padding: 28px 22px 45px;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #142d35, #155e63, #0f766e);
+  color: white;
+  text-align: center;
+  padding: 55px 25px;
+  border-radius: 24px;
+  box-shadow: 0 12px 35px rgba(15, 118, 110, .15);
+}
+
+.logo {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+}
+
+h1 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+}
+
+.review p {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+}
+
+.btn {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+.primary {
+  background: #ffffff;
+  color: #115e59;
+}
+
+.primary:hover {
+  background: #ccfbf1;
+  transform: translateY(-2px);
+}
+
+/* Review Grid */
+
+.section {
+  margin-top: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Review Cards */
+
+.review {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 17px;
+  min-width: 0;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+  box-shadow: 0 3px 12px rgba(20, 45, 53, .04);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.review:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(15, 118, 110, .10);
+  border-color: #99f6e4;
+}
+
+.review p {
+  margin: 0;
+  color: #344f55;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Copy Button */
+
+.copy {
+  width: 100%;
+  background: #e6f5f2;
+  color: #0f766e;
+  padding: 10px;
+}
+
+.copy:hover {
+  background: #ccfbf1;
+}
+
+.copy.copied {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* Focus */
+
+.btn:focus-visible {
+  outline: 3px solid #5eead4;
+  outline-offset: 3px;
+}
+
+/* Footer */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+  .wrap {
+    padding: 14px 12px 30px;
+  }
+
+  .hero {
+    padding: 40px 18px;
+    border-radius: 18px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .review {
+    min-height: 125px;
+  }
+}

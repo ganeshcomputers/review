@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101828">
+<title>Ganesh Computers | Share Your Experience</title>
+<link rel="stylesheet" href="style.css">  
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="logo">Ganesh Computers</div>
+
+      <h1>Thank You for Visiting Us!</h1>
+
+      <p>
+        Had a good experience with our computers, accessories
+        or service? Share your honest feedback on Google.
+        It helps our shop improve and helps other customers.
+      </p>
+
+      <a
+        class="btn primary"
+        id="googleReviewTop"
+        href="https://maps.app.goo.gl/auwKGxJxYY871fRJ7"
+        target="_blank"
+        rel="noopener"
+      >
+        Write a Google Review ↗
+      </a>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="grid" id="reviews"></div>
+  </section>
+
+  <footer>
+    Ganesh Computers · Computers, Hardware & Accessories
+  </footer>
+
+</div>
+
+<script>
+
+const GOOGLE_REVIEW_URL =
+"https://maps.app.goo.gl/auwKGxJxYY871fRJ7";
+
+const prompts = [
+  "Great service and good product quality! ⭐",
+  "Best place for computer accessories. 💻",
+  "Good products at reasonable prices.",
+  "Excellent customer service! 😊",
+  "Very helpful and friendly staff. 👍",
+  "Good experience. Highly recommended!",
+  "Best shop for computer hardware. 🖥️",
+  "Wide range of computer accessories.",
+  "Quality products and great service! ⭐",
+  "Nice shop with good customer support.",
+  "Satisfied with the service. 😊",
+  "Good collection of computer products.",
+  "Reasonable rates and good quality. 💯",
+  "Quick service and helpful staff.",
+  "Perfect place for computer accessories. 💻",
+  "Helpful guidance and good service!",
+  "Good quality products available here.",
+  "Fast service and reasonable pricing. 👍",
+  "Nice collection of computer products.",
+  "Highly satisfied with my purchase! ⭐",
+  "Excellent place for IT accessories.",
+  "Good shop with friendly service. 😊",
+  "Best customer experience!",
+  "Value for money products. 💯",
+  "Great support and product availability.",
+  "Good place for desktop accessories. 🖥️",
+  "Professional service and good quality.",
+  "Amazing experience. Will visit again! ❤️",
+  "Good range of hardware products.",
+  "Very supportive and knowledgeable staff. 👍",
+  "Trusted shop for computer accessories.",
+  "Excellent service at affordable prices! ⭐",
+  "Good products and quick assistance.",
+  "One of the best computer shops.",
+  "Nice experience and good service. 😊",
+  "Everything I needed was available.",
+  "Great place for laptop and PC needs. 💻",
+  "Friendly staff and smooth billing.",
+  "Good service with reasonable rates.",
+  "Satisfied with the product quality! 👍",
+  "Would definitely visit again! ❤️",
+  "Highly recommended for computer accessories. ⭐"
+];
+
+document.getElementById("googleReviewTop").href =
+GOOGLE_REVIEW_URL;
+
+const list = document.getElementById("reviews");
+
+prompts.forEach((prompt) => {
+
+  const card = document.createElement("article");
+  card.className = "review";
+
+  const p = document.createElement("p");
+  p.textContent = prompt;
+
+  const button = document.createElement("button");
+  button.className = "btn copy";
+  button.type = "button";
+  button.textContent = "Copy Review";
+
+  button.addEventListener("click", async () => {
+
+    try {
+      await navigator.clipboard.writeText(prompt);
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = prompt;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+
+    button.textContent = "✓ Copied!";
+    button.classList.add("copied");
+
+    setTimeout(() => {
+      button.textContent = "Copy Review";
+      button.classList.remove("copied");
+    }, 1600);
+
+  });
+
+  card.append(p, button);
+  list.appendChild(card);
+
+});
+
+</script>
+
+</body>
+</html>
